@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://copp1123abc"]
+
+[ext_resource type="Script" uid="uid://1uuvunaxxcqs" path="res://scripts/opponent.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dxagjhn7emjek" path="res://art/player/opp_1/bird1-1.png" id="2_frame1"]
+[ext_resource type="Texture2D" uid="uid://cbwdxdr0y13mk" path="res://art/player/opp_1/bird1-2.png" id="3_frame2"]
+[ext_resource type="Texture2D" uid="uid://cdavnenoq8k2" path="res://art/player/opp_1/bird1-3.png" id="4_frame3"]
+[ext_resource type="Texture2D" uid="uid://w3lfx677dtds" path="res://art/player/opp_1/bird1-4.png" id="5_frame4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_opp1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_frame1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_frame3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_frame4")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_opp1"]
+radius = 12.0415945
+
+[node name="Opponent1" type="Area2D" unique_id=1450773428]
+collision_layer = 0
+script = ExtResource("1_script")
+reduces_size = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1026631241]
+scale = Vector2(1.597, 1.6154999)
+sprite_frames = SubResource("SpriteFrames_opp1")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1636181141]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_opp1")

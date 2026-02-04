@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://c8x5errx2s3sn"]
+
+[ext_resource type="Script" uid="uid://deccn0ro7s6c2" path="res://scripts/start_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b28uxxqgrg702" path="res://ui/start.png" id="2_start"]
+[ext_resource type="Texture2D" uid="uid://dhta7gph8lwyn" path="res://art/background/background1.png" id="3_bg"]
+[ext_resource type="FontFile" uid="uid://dd64i4qqxn57i" path="res://fonts/ByteBounce.ttf" id="4_hm208"]
+[ext_resource type="FontFile" uid="uid://n8enn5x0isr6" path="res://fonts/Pixel Game.otf" id="5_5pab1"]
+
+[node name="StartScreen" type="Control" unique_id=1695909245]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=736883737]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StartImage" type="TextureRect" parent="." unique_id=489796797]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.476
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -498.0
+offset_top = -281.72
+offset_right = 499.0
+offset_bottom = 148.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_start")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="." unique_id=300129646]
+layout_mode = 0
+offset_left = 239.0
+offset_top = 579.0
+offset_right = 1043.0
+offset_bottom = 701.0
+theme_override_colors/font_color = Color(0.32818237, 0.6259964, 0.40776646, 1)
+theme_override_colors/font_shadow_color = Color(2.351871, 2.381705, 2.4115393, 1)
+theme_override_colors/font_outline_color = Color(0.84705883, 0.7882353, 1, 1)
+theme_override_fonts/font = ExtResource("4_hm208")
+theme_override_font_sizes/font_size = 32
+text = "Flap (Fly) -- Left Mouse Click, Space-key, Up Arrow Key, W-key
+Dash (Move past enemies) -- Right Arrow Key, D-key
+Stop (for 1 second) -- Left Arrow Key, A-key
+
+Note: There are good and rooten fruits and you can eat other birds"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1768914900]
+layout_mode = 0
+offset_left = 545.0
+offset_top = 533.0
+offset_right = 729.0
+offset_bottom = 572.0
+theme_override_colors/font_color = Color(0.34509805, 0.84705883, 0.34901962, 1)
+theme_override_colors/font_shadow_color = Color(0.9769183, 0.9474798, 0.9778283, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_5pab1")
+theme_override_font_sizes/font_size = 38
+text = "Instructions"
+
+[node name="ClickDetector" type="Button" parent="." unique_id=42254362]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2

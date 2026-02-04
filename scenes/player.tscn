@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cj43htg0o2la6"]
+
+[ext_resource type="Script" uid="uid://y3eqxyq6uwj8" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://b5kdbaamldhh1" path="res://art/player/player/yellowbird-downflap.png" id="2_down"]
+[ext_resource type="Texture2D" uid="uid://cu5mylj1s5xn6" path="res://art/player/player/yellowbird-midflap.png" id="3_mid"]
+[ext_resource type="Texture2D" uid="uid://b2w3lyplgi1kb" path="res://art/player/player/yellowbird-upflap.png" id="4_up"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bird"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_down")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mid")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_up")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mid")
+}],
+"loop": true,
+"name": &"flap",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 25.019993
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 24.020824
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 26.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1899348835]
+collision_mask = 2
+script = ExtResource("1_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1455419436]
+position = Vector2(1, -1)
+scale = Vector2(1.5588236, 1.7083334)
+sprite_frames = SubResource("SpriteFrames_bird")
+animation = &"flap"
+autoplay = "flap"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1476928974]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=496420724]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=270625486]
+shape = SubResource("CircleShape2D_hurtbox")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1530160407]
+collision_layer = 8
+collision_mask = 4
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=484624333]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=665581805]
+volume_db = -10.877

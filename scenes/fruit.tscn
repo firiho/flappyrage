@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cfruit123abc"]
+
+[ext_resource type="Script" uid="uid://fruit_script_1" path="res://scripts/fruit.gd" id="1_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fruit"]
+radius = 20.0
+
+[node name="Fruit" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_fruit")

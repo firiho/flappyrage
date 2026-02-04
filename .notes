@@ -1,0 +1,15 @@
+for level 1, go as usual for pipe 1 and 2 but when you reach pipe 3
+
+make the open gap closes when they get near it... but still farther enough so they can possibly stop and in one second it opens again and they can keep going
+
+in this level make all rooten food makes gravity stronger so a player has to click faster to not fall
+
+at the door.. put like 10 fattening opp there together so when the player reaches the door they have to press stop or dash else they will increase size and hit the door frame and die
+
+for level 2,
+when you start make gravity reverses automatically so the player has to click to go down instead of up and after the first pipe it goes back to normal
+
+after pipe 4 make gravity 0 so the bird is just going straight and when the player moves up the pipes move instead up and down when the flap_down is pressed
+
+
+at the door put two doors one at where it is supposed to be--between two pipes, and if the player goes near it disappears and there are rooten fruits all around and they die... make the other door at the top of the screen that leads to the game over you win screen
