@@ -4,6 +4,9 @@ signal level_complete
 
 @export var speed: float = 200.0
 
+# Final door flag - does not move with up/down controls
+var is_final_door: bool = false
+
 var sprite: Sprite2D
 var sfx_door: AudioStream = preload("res://audio/going_through_the_door.wav")
 

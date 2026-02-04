@@ -17,7 +17,7 @@ signal flapped
 
 # Stop ability
 @export var stop_duration: float = 2.0
-@export var stop_cooldown: float = 2.0
+@export var stop_cooldown: float = 1.0
 var is_stopped: bool = false
 var can_stop: bool = true
 var stop_timer: float = 0.0
@@ -112,8 +112,8 @@ func _physics_process(delta: float) -> void:
 	# Handle input
 	if Input.is_action_just_pressed("flap") and not is_stopped:
 		if zero_gravity_mode:
-			# In zero gravity, flap moves pipes DOWN (bird appears to go up)
-			pipe_shift.emit(100.0)  # Positive = pipes move down
+			# In zero gravity, flap moves pipes DOWN (bird appears to go UP)
+			pipe_shift.emit(-100.0)  # Negative = pipes move up, bird appears to go up
 			_play_sound(sfx_wing)
 		else:
 			_flap()
@@ -121,8 +121,8 @@ func _physics_process(delta: float) -> void:
 	# Handle flap_down input
 	if Input.is_action_just_pressed("flap_down") and not is_stopped:
 		if zero_gravity_mode:
-			# In zero gravity, flap_down moves pipes UP (bird appears to go down)
-			pipe_shift.emit(-100.0)  # Negative = pipes move up
+			# In zero gravity, flap_down moves pipes UP (bird appears to go DOWN)
+			pipe_shift.emit(100.0)  # Positive = pipes move down, bird appears to go down
 			_play_sound(sfx_wing)
 		elif gravity_reversed:
 			_flap_down()

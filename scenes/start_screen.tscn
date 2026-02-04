@@ -46,17 +46,22 @@ stretch_mode = 5
 [node name="Label" type="Label" parent="." unique_id=300129646]
 layout_mode = 0
 offset_left = 239.0
-offset_top = 579.0
+offset_top = 571.0
 offset_right = 1043.0
-offset_bottom = 701.0
+offset_bottom = 693.0
 theme_override_colors/font_color = Color(0.32818237, 0.6259964, 0.40776646, 1)
 theme_override_colors/font_shadow_color = Color(2.351871, 2.381705, 2.4115393, 1)
 theme_override_colors/font_outline_color = Color(0.84705883, 0.7882353, 1, 1)
+theme_override_constants/line_spacing = 2
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = -2
+theme_override_constants/shadow_outline_size = 8
 theme_override_fonts/font = ExtResource("4_hm208")
 theme_override_font_sizes/font_size = 32
 text = "Flap (Fly) -- Left Mouse Click, Space-key, Up Arrow Key, W-key
 Dash (Move past enemies) -- Right Arrow Key, D-key
-Stop (for 1 second) -- Left Arrow Key, A-key
+Stop (for 2 seconds) -- Left Arrow Key, A-key
 
 Note: There are good and rooten fruits and you can eat other birds"
 horizontal_alignment = 1
@@ -65,15 +70,43 @@ vertical_alignment = 1
 [node name="Label2" type="Label" parent="." unique_id=1768914900]
 layout_mode = 0
 offset_left = 545.0
-offset_top = 533.0
+offset_top = 540.0
 offset_right = 729.0
-offset_bottom = 572.0
+offset_bottom = 579.0
 theme_override_colors/font_color = Color(0.34509805, 0.84705883, 0.34901962, 1)
 theme_override_colors/font_shadow_color = Color(0.9769183, 0.9474798, 0.9778283, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("5_5pab1")
 theme_override_font_sizes/font_size = 38
 text = "Instructions"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=499470403]
+layout_mode = 0
+offset_left = 673.0
+offset_top = 114.0
+offset_right = 799.0
+offset_bottom = 123.0
+rotation = -0.4373322
+color = Color(1, 0, 0, 1)
+
+[node name="Label3" type="Label" parent="." unique_id=394358016]
+layout_mode = 0
+offset_left = 670.0
+offset_top = 113.0
+offset_right = 824.0
+offset_bottom = 205.0
+theme_override_colors/font_color = Color(0.98039216, 0.98039216, 0.98039216, 1)
+theme_override_colors/font_shadow_color = Color(0.32941177, 0.21960784, 0.2784314, 1)
+theme_override_colors/font_outline_color = Color(0.32941177, 0.21960784, 0.2784314, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("5_5pab1")
+theme_override_font_sizes/font_size = 90
+text = "Rage"
 
 [node name="ClickDetector" type="Button" parent="." unique_id=42254362]
 modulate = Color(1, 1, 1, 0)

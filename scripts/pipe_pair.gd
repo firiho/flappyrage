@@ -11,6 +11,9 @@ var passed: bool = false
 var pending_gap_center: float = -1.0
 var gap_center_y: float = 360.0
 
+# Final door pipe - does not move with up/down controls
+var is_final_door_pipe: bool = false
+
 # Trap pipe variables
 var is_trap_pipe: bool = false
 var trap_triggered: bool = false
@@ -23,7 +26,7 @@ var player_ref: Node2D = null
 const TRAP_TRIGGER_DISTANCE: float = 500.0
 const TRAP_CLOSE_SPEED: float = 1000.0
 const TRAP_OPEN_SPEED: float = 800.0
-const TRAP_REOPEN_DELAY: float = 1.3
+const TRAP_REOPEN_DELAY: float = 1.0
 
 var top_pipe: Area2D
 var bottom_pipe: Area2D

@@ -20,7 +20,6 @@ pipe_spawn_interval_max = 2.5
 pipe_speed = 230.0
 gap_size_min = 130.0
 gap_size_max = 190.0
-pipes_before_door = 15
 fruit_spawn_interval_min = 0.8
 fruit_spawn_interval_max = 2.0
 rotten_fruit_chance = 0.35

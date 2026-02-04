@@ -114,6 +114,8 @@ func _ready() -> void:
 	
 	# Carry over score from previous level
 	score = GameData.last_score
+	# Save checkpoint score at the start of this level
+	GameData.level_start_score = score
 	_update_score_label()
 	
 	# Pause player during countdown
@@ -242,21 +244,31 @@ func _spawn_pipe() -> void:
 func _spawn_door() -> void:
 	door_spawned = true
 	
+	# Determine door Y position based on mode
+	var door_y: float
+	if player.zero_gravity_mode:
+		# In zero gravity mode, align door with the bird's Y position
+		door_y = player.position.y
+	else:
+		# Random gap position
+		door_y = randf_range(gap_y_min, gap_y_max)
+	
 	# First spawn a pipe pair
 	var pipe = pipe_scene.instantiate()
 	pipe.position.x = player.position.x + 900
-	var gap_y = randf_range(gap_y_min, gap_y_max)
 	var gap_size = randf_range(gap_size_min, gap_size_max)
 	pipe.gap_size = gap_size
-	pipe.set_gap_center(gap_y)
+	pipe.set_gap_center(door_y)
 	pipe.speed = pipe_speed
+	pipe.is_final_door_pipe = true  # Mark as final door pipe so it doesn't move with controls
 	pipes_container.add_child(pipe)
 	
 	# Now spawn the door in the gap of the pipe
 	var door = door_scene.instantiate()
 	door.position.x = player.position.x + 900  # Same X as the pipe
-	door.position.y = gap_y  # In the gap center
+	door.position.y = door_y  # Aligned with bird in zero gravity, otherwise in gap center
 	door.speed = pipe_speed
+	door.is_final_door = true  # Mark as final door so it doesn't move with controls
 	
 	# Connect signal
 	door.level_complete.connect(_on_level_complete)
@@ -367,8 +379,10 @@ func _on_pipe_shift(amount: float) -> void:
 	# Positive amount = pipes move down (player appears to go up)
 	# Negative amount = pipes move up (player appears to go down)
 	
-	# Move all pipes
+	# Move all pipes (except final door pipe)
 	for pipe in pipes_container.get_children():
+		if pipe.has_method("get") and pipe.get("is_final_door_pipe"):
+			continue  # Skip the final door pipe
 		pipe.position.y += amount
 	
 	# Move all fruits
@@ -431,8 +445,8 @@ func _on_player_died() -> void:
 	# Stop music on death
 	if music_player:
 		music_player.stop()
-	# Save score for game over screen
-	GameData.last_score = score
+	# Reset score to checkpoint (start of current level)
+	GameData.last_score = GameData.level_start_score
 	GameData.game_completed = false  # Player died, didn't complete
 	
 	# Wait a moment then go to game over (timer ignores pause)
@@ -455,17 +469,17 @@ func _update_stop_bar() -> void:
 	var fill_width: float = 0.0
 	
 	if player.is_stopped:
-		# Show remaining stop time (cyan bar)
+		# Show remaining stop time (green bar)
 		fill_width = player.get_stop_progress() * STOP_BAR_WIDTH
-		stop_bar_fill.color = Color(0.3, 0.8, 1.0, 1.0)  # Cyan
+		stop_bar_fill.color = Color(0.2, 0.9, 0.3, 1.0)  # Green
 	elif not player.is_stop_ready():
 		# Show cooldown (gray bar filling up)
 		fill_width = (1.0 - player.get_stop_cooldown_progress()) * STOP_BAR_WIDTH
 		stop_bar_fill.color = Color(0.5, 0.5, 0.5, 0.8)  # Gray
 	else:
-		# Ready to use (full cyan bar)
+		# Ready to use (full green bar)
 		fill_width = STOP_BAR_WIDTH
-		stop_bar_fill.color = Color(0.3, 0.8, 1.0, 1.0)  # Cyan
+		stop_bar_fill.color = Color(0.2, 0.9, 0.3, 1.0)  # Green
 	
 	stop_bar_fill.offset_right = stop_bar_fill.offset_left + fill_width
 
